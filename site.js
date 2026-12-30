@@ -161,4 +161,13 @@
     });
     renderMail(0);
   }
+
+  /* sticky bar edge */
+  var bar = document.querySelector('.top');
+  if (bar){
+    var onScroll = function(){ bar.classList.toggle('scrolled', window.scrollY > 8); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
 })();

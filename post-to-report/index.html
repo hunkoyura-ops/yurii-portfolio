@@ -3,31 +3,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Post to Report, a tool by Yurii Hunko</title>
+<title>Post to Report: creator screenshots into a campaign report, by Yurii Hunko</title>
 <meta name="description" content="Reads post stats from creator screenshots, holds impossible numbers for manual review and builds the campaign report for the brand.">
 <link rel="canonical" href="https://hunkoyura.com/post-to-report/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hunkoyura.com/post-to-report/">
-<meta property="og:title" content="Post to Report, a tool by Yurii Hunko">
+<meta property="og:title" content="Post to Report: creator screenshots into a campaign report, by Yurii Hunko">
 <meta property="og:description" content="Reads post stats from creator screenshots, holds impossible numbers for manual review and builds the campaign report for the brand.">
 <meta property="og:image" content="https://hunkoyura.com/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Post to Report, a tool by Yurii Hunko">
+<meta name="twitter:title" content="Post to Report: creator screenshots into a campaign report, by Yurii Hunko">
 <meta name="twitter:description" content="Reads post stats from creator screenshots, holds impossible numbers for manual review and builds the campaign report for the brand.">
 <meta name="twitter:image" content="https://hunkoyura.com/og.jpg">
-<meta name="theme-color" content="#12382C" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#F4EEDC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0B0C" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F1F1EC" media="(prefers-color-scheme: light)">
 <meta name="color-scheme" content="dark light">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8R37BRJNRV"></script>
@@ -39,7 +38,7 @@
   gtag('config', 'G-8R37BRJNRV');
 </script>
 </head>
-<body>
+<body class="tool-page">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="arrow" viewBox="0 0 26 20">
@@ -53,24 +52,33 @@
   </symbol>
 </svg>
 
-<header class="wrap top">
-  <a class="name" href="/">Yurii Hunko</a>
-  <nav aria-label="Site">
-    <a href="/#tools">Tools</a>
-    <a href="/#contact">Contact</a>
-    <button type="button" class="theme" id="theme-toggle" aria-label="Switch theme">Light</button>
-  </nav>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="name" href="/"><span class="mark" aria-hidden="true">YH</span>Yurii Hunko</a>
+    <nav aria-label="Site">
+      <a href="/#tools">Tools</a>
+      <a href="/#contact">Contact</a>
+      <button type="button" class="theme" id="theme-toggle" aria-label="Switch theme">Light</button>
+    </nav>
+  </div>
 </header>
 
-<main class="wrap">
+<main id="main">
 
-  <a class="back" href="/#tools"><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg> All tools</a>
+  <section class="tool wrap">
+    <div class="tool-top">
+      <a class="back" href="/#tools"><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg> All tools</a>
+      <span class="kicker">Tool 02 / 04</span>
+    </div>
 
-  <section class="tool">
     <div class="tool-head">
-      <h1>Post <svg class="arrow" role="img" aria-label="to"><use href="#arrow"/></svg> Report</h1>
+      <h1 class="display"><span class="w-in">Post</span><span class="w-line2"><svg class="arrow" role="img" aria-label="to"><use href="#arrow"/></svg> <span class="w-out">Report</span></span></h1>
       <span class="status">Live, team access</span>
     </div>
+    <p class="io"><span><b>In</b> A screenshot of a creator's stats</span><span class="io-arrow" aria-hidden="true"><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></span><span><b>Out</b> A checked campaign report</span></p>
+
     <div class="tool-body">
       <p class="lede">Reads the stats from a creator's screenshot and builds the campaign report for the brand. Anything that can't be true is held back for a person to check, with the reason attached.</p>
       <dl class="facts">
@@ -82,23 +90,24 @@
     </div>
 
     <div class="specimen">
+      <div class="win-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-title">Post <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg> Report</span><span class="win-kind">Interactive demo</span></div>
       <div class="specimen-bar">
         <div class="picker" id="shot-picker">
           <span>Screenshot</span>
           <button type="button" aria-pressed="true" data-shot="clean">Reads cleanly</button>
           <button type="button" aria-pressed="false" data-shot="odd">Misread numbers</button>
         </div>
-        <span>Sample data</span>
+        <span class="sample">Sample data</span>
       </div>
       <div class="flow">
-        <div class="paper">
+        <div class="paper in">
           <h3>Screenshot from the creator</h3>
-          <div class="shot swap" id="shot-in"></div>
+          <div class="shot swap" id="shot-in"><div class="who"><i></i>Creator A, Reel</div><div class="line"><span>Views</span><b>48,200</b></div><div class="line"><span>Reach</span><b>31,900</b></div><div class="line"><span>Likes</span><b>3,410</b></div><div class="line"><span>Comments</span><b>126</b></div><div class="line"><span>Shares</span><b>284</b></div><div class="line"><span>Saves</span><b>512</b></div></div>
         </div>
         <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
-        <div class="paper" aria-live="polite">
+        <div class="paper out" aria-live="polite">
           <h3>What the tool recorded</h3>
-          <div class="swap" id="shot-out"></div>
+          <div class="swap" id="shot-out"><div class="metrics"><div><span>Views</span><b>48,200</b></div><div><span>Reach</span><b>31,900</b></div><div><span>Likes</span><b>3,410</b></div><div><span>Comments</span><b>126</b></div><div><span>Shares</span><b>284</b></div><div><span>Saves</span><b>512</b></div></div><div class="verdict"><svg aria-hidden="true"><use href="#ok"/></svg><div><strong>Passed. Added to the campaign report.</strong><ul><li>Engagement rate 13.6% of reach</li></ul></div></div></div>
         </div>
       </div>
     </div>
@@ -110,25 +119,30 @@
     <p class="aside">The tool asks you to sign in. Access is limited to my team.</p>
   </section>
 
-  <section class="story">
-    <h2>Why it exists</h2>
+  <div class="stories">
+  <section class="story wrap">
+    <div class="story-head"><span class="num">01</span><h2>Why it exists</h2></div>
     <div class="prose"><p>Creators send screenshots of their stats, and I used to retype the numbers into a spreadsheet. It is slow, and one mistyped digit ends up in a report the brand reads.</p></div>
   </section>
-  <section class="story">
-    <h2>What goes in, what comes out</h2>
+  <section class="story wrap">
+    <div class="story-head"><span class="num">02</span><h2>What goes in, what comes out</h2></div>
     <div class="prose"><p>You upload the screenshot. The tool reads views, reach, likes, comments, shares and saves, and files them under the campaign and the creator.</p><p>The campaign view shows total views and reach, the average engagement rate and a written conclusion: top performers, anomalies, recommendations. The creator view is a profile across every campaign, with each post and its engagement rate, so you can see who delivers every time and not only once.</p></div>
   </section>
-  <section class="story">
-    <h2>Decisions I made</h2>
+  <section class="story wrap">
+    <div class="story-head"><span class="num">03</span><h2>Decisions I made</h2></div>
     <div class="prose"><ul><li><b>A recognition error must not reach the brand.</b> Every reading passes a validation layer. More likes than views, engagement above 100%, reach more than 20 times the follower count, a negative value: any of these sends the record to a manual review queue with the reason written out.</li><li><b>Clean records go straight through.</b> The queue only holds what needs a person.</li><li><b>No reach metric, no guess.</b> If the tool cannot read views, reach or impressions at all, it asks for manual input.</li><li><b>Creator profiles use no AI.</b> They are local arithmetic, so they open instantly and cost nothing in API quota.</li></ul></div>
   </section>
+  </div>
 
   <a class="next" href="/inbox-to-triage/">
-    <span>Next tool</span>
-    <strong>Inbox <svg class="arrow" role="img" aria-label="to"><use href="#arrow"/></svg> Triage</strong>
+    <span class="wrap next-in">
+      <span class="next-label">Next tool</span>
+      <strong class="display">Inbox <svg class="arrow" role="img" aria-label="to"><use href="#arrow"/></svg> Triage</strong>
+      <span class="go" aria-hidden="true"><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></span>
+    </span>
   </a>
 
-  <footer class="foot">© 2026 Yurii Hunko</footer>
+  <footer class="foot wrap"><span>© 2026 Yurii Hunko</span><a href="/#contact">Contact</a></footer>
 
 </main>
 

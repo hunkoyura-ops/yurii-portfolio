@@ -3,31 +3,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Inbox to Triage, a tool by Yurii Hunko</title>
-<meta name="description" content="An n8n automation that sorts creator replies by intent, extracts prices and deadlines, and leaves a draft answer in Gmail.">
+<title>Inbox to Triage: creator replies sorted, draft answers in Gmail, by Yurii Hunko</title>
+<meta name="description" content="An n8n automation that sorts creator replies by intent, extracts prices and deadlines, and leaves a draft answer in Gmail. Nothing is sent without me.">
 <link rel="canonical" href="https://hunkoyura.com/inbox-to-triage/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hunkoyura.com/inbox-to-triage/">
-<meta property="og:title" content="Inbox to Triage, a tool by Yurii Hunko">
-<meta property="og:description" content="An n8n automation that sorts creator replies by intent, extracts prices and deadlines, and leaves a draft answer in Gmail.">
+<meta property="og:title" content="Inbox to Triage: creator replies sorted, draft answers in Gmail, by Yurii Hunko">
+<meta property="og:description" content="An n8n automation that sorts creator replies by intent, extracts prices and deadlines, and leaves a draft answer in Gmail. Nothing is sent without me.">
 <meta property="og:image" content="https://hunkoyura.com/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Inbox to Triage, a tool by Yurii Hunko">
-<meta name="twitter:description" content="An n8n automation that sorts creator replies by intent, extracts prices and deadlines, and leaves a draft answer in Gmail.">
+<meta name="twitter:title" content="Inbox to Triage: creator replies sorted, draft answers in Gmail, by Yurii Hunko">
+<meta name="twitter:description" content="An n8n automation that sorts creator replies by intent, extracts prices and deadlines, and leaves a draft answer in Gmail. Nothing is sent without me.">
 <meta name="twitter:image" content="https://hunkoyura.com/og.jpg">
-<meta name="theme-color" content="#12382C" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#F4EEDC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0B0C" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F1F1EC" media="(prefers-color-scheme: light)">
 <meta name="color-scheme" content="dark light">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8R37BRJNRV"></script>
@@ -39,7 +38,7 @@
   gtag('config', 'G-8R37BRJNRV');
 </script>
 </head>
-<body>
+<body class="tool-page">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="arrow" viewBox="0 0 26 20">
@@ -53,24 +52,33 @@
   </symbol>
 </svg>
 
-<header class="wrap top">
-  <a class="name" href="/">Yurii Hunko</a>
-  <nav aria-label="Site">
-    <a href="/#tools">Tools</a>
-    <a href="/#contact">Contact</a>
-    <button type="button" class="theme" id="theme-toggle" aria-label="Switch theme">Light</button>
-  </nav>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="name" href="/"><span class="mark" aria-hidden="true">YH</span>Yurii Hunko</a>
+    <nav aria-label="Site">
+      <a href="/#tools">Tools</a>
+      <a href="/#contact">Contact</a>
+      <button type="button" class="theme" id="theme-toggle" aria-label="Switch theme">Light</button>
+    </nav>
+  </div>
 </header>
 
-<main class="wrap">
+<main id="main">
 
-  <a class="back" href="/#tools"><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg> All tools</a>
+  <section class="tool wrap">
+    <div class="tool-top">
+      <a class="back" href="/#tools"><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg> All tools</a>
+      <span class="kicker">Tool 03 / 04</span>
+    </div>
 
-  <section class="tool">
     <div class="tool-head">
-      <h1>Inbox <svg class="arrow" role="img" aria-label="to"><use href="#arrow"/></svg> Triage</h1>
+      <h1 class="display"><span class="w-in">Inbox</span><span class="w-line2"><svg class="arrow" role="img" aria-label="to"><use href="#arrow"/></svg> <span class="w-out">Triage</span></span></h1>
       <span class="status">Live in n8n</span>
     </div>
+    <p class="io"><span><b>In</b> A pile of creator replies</span><span class="io-arrow" aria-hidden="true"><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></span><span><b>Out</b> Sorted replies and draft answers</span></p>
+
     <div class="tool-body">
       <p class="lede">After outreach the replies pile up and the good ones get lost. This sorts each one by what the creator wants, pulls out the specifics and leaves a draft answer in Gmail. Nothing is sent without me.</p>
       <dl class="facts">
@@ -82,19 +90,20 @@
     </div>
 
     <div class="specimen">
+      <div class="win-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-title">Inbox <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg> Triage</span><span class="win-kind">Interactive demo</span></div>
       <div class="specimen-bar">
         <span>Pick a reply</span>
-        <span>Sample data</span>
+        <span class="sample">Sample data</span>
       </div>
       <div class="flow">
-        <div class="paper">
+        <div class="paper in">
           <h3>Replies in the inbox</h3>
-          <div class="mails" id="mails"></div>
+          <div class="mails" id="mails"><button type="button" aria-pressed="true" data-i="0"><b>Anna</b><span>Sounds great, I am in. When do you need the first draft?</span></button><button type="button" aria-pressed="false" data-i="1"><b>Tomas</b><span>My rate for a 30 second TikTok is 400 EUR, usage rights are extra.</span></button><button type="button" aria-pressed="false" data-i="2"><b>Ines</b><span>Thanks for thinking of me, but I am fully booked until spring.</span></button><button type="button" aria-pressed="false" data-i="3"><b>Growth Team</b><span>Boost your followers fast!!! Limited offer inside</span></button></div>
         </div>
         <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
-        <div class="paper" aria-live="polite">
+        <div class="paper out" aria-live="polite">
           <h3>After triage</h3>
-          <div class="swap" id="mail-out"></div>
+          <div class="swap" id="mail-out"><div class="tagline"><span class="tag">Interested</span><span class="tag soft">High priority</span></div><div class="row" style="border-top:0"><span>Message</span><span>Sounds great, I am in. When do you need the first draft?</span></div><div class="row"><span>Pulled out</span><span>Asks for the draft deadline</span></div><div class="draft"><small>Draft reply</small>Hi Anna, glad you are in. I will send the brief today. The first draft is due <em>deadline needed from you</em>.</div><p class="note">Draft saved in Gmail, logged to the sheet. Not sent.</p></div>
         </div>
       </div>
     </div>
@@ -102,25 +111,30 @@
     <p class="aside">Runs inside my own n8n workspace, so there is no public link. <a class="src" href="https://github.com/hunkoyura-ops/Inbox-Triage" target="_blank" rel="noopener">View the workflow on GitHub</a></p>
   </section>
 
-  <section class="story">
-    <h2>Why it exists</h2>
+  <div class="stories">
+  <section class="story wrap">
+    <div class="story-head"><span class="num">01</span><h2>Why it exists</h2></div>
     <div class="prose"><p>After creator outreach, dozens of replies land in the inbox. Some creators are interested, some negotiate the price, some decline, some write off-topic. Sorting them by hand is half an hour a day of reading and copying into a spreadsheet, and the hot replies get lost among the rest.</p></div>
   </section>
-  <section class="story">
-    <h2>The flow, step by step</h2>
+  <section class="story wrap">
+    <div class="story-head"><span class="num">02</span><h2>The flow, step by step</h2></div>
     <div class="prose"><ol><li>Gmail picks up a new email with the creators label.</li><li>Claude classifies the intent, sets a priority and extracts the creator's name, quoted prices, deadlines and questions.</li><li>A switch branches by category.</li><li>For substantive replies, Claude writes a draft answer. Declines and spam skip this step.</li><li>The result is logged to a Google Sheet.</li><li>The draft is saved to Gmail Drafts.</li></ol></div>
   </section>
-  <section class="story">
-    <h2>Decisions I made</h2>
+  <section class="story wrap">
+    <div class="story-head"><span class="num">03</span><h2>Decisions I made</h2></div>
     <div class="prose"><ul><li><b>A draft, not an auto-send.</b> Automating the last step is easy, but a mistake in a conversation with a creator costs more than the minute saved.</li><li><b>Direct API calls instead of ready-made nodes.</b> Claude is called through an HTTP request, which gives full control over the prompt and parameters.</li><li><b>Errors are handled, not hoped away.</b> If the model returns something other than JSON, the flow logs the problem and keeps running. The switch has a fallback for an unexpected category.</li><li><b>No invented terms.</b> The model is forbidden to make up budgets, deadlines or conditions that are not in the email. What is missing gets marked as needing clarification.</li></ul></div>
   </section>
+  </div>
 
   <a class="next" href="/search-to-shortlist/">
-    <span>Next tool</span>
-    <strong>Search <svg class="arrow" role="img" aria-label="to"><use href="#arrow"/></svg> Shortlist</strong>
+    <span class="wrap next-in">
+      <span class="next-label">Next tool</span>
+      <strong class="display">Search <svg class="arrow" role="img" aria-label="to"><use href="#arrow"/></svg> Shortlist</strong>
+      <span class="go" aria-hidden="true"><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></span>
+    </span>
   </a>
 
-  <footer class="foot">© 2026 Yurii Hunko</footer>
+  <footer class="foot wrap"><span>© 2026 Yurii Hunko</span><a href="/#contact">Contact</a></footer>
 
 </main>
 
