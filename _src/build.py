@@ -120,19 +120,25 @@ MAIL_OUT = '<div class="tagline"><span class="tag">Interested</span><span class=
   '<div class="draft"><small>Draft reply</small>Hi Anna, glad you are in. I will send the brief today. The first draft is due <em>deadline needed from you</em>.</div>' + \
   '<p class="note">Draft saved in Gmail, logged to the sheet. Not sent.</p>'
 
+def name_html(t):
+    if t.get('lead'):
+        return f'<span class="name-lead">{t["lead"]}</span> <em>{t["mark"]}</em>'
+    return f'<em>{t["mark"]}</em>'
+
 TOOLS = [
- dict(slug='brief-to-script', a='Brief', b='Script', status='Live', wip=False,
-  title='Brief to Script: timecoded script drafts in the creator\'s voice, by Yurii Hunko',
-  line='A brand brief and a creator\'s tone go in. A timecoded script draft comes out.',
-  desc='A brand brief and a creator\'s tone go in, a timecoded script draft comes out: hook, body, proof and call to action. Live, and the final edit stays with a person.',
-  lede='Turns a brand brief and a creator\'s tone into a timecoded script draft: hook, body, proof and call to action, with on-screen text, a caption and hashtags.',
-  inp='A brand brief and a creator\'s tone', out='A timecoded script draft',
+ dict(slug='brief-to-script', name='First Take', lead='First', mark='Take', plain='Brief in. Script out.',
+  status='Live', wip=False,
+  title='First Take: a first script draft in the creator\'s voice, by Yurii Hunko',
+  line='A brand brief and a creator\'s tone in. A first script draft out. I still edit it before it goes out.',
+  desc='First Take turns a brand brief and a creator\'s tone into a first script draft: hook, body, proof and call to action. Live, and I still make the final edit.',
+  lede='Give me a brand brief and a creator\'s tone, and I get back a first script draft on a timeline: hook, body, proof and call to action, with on-screen text, a caption and hashtags. I still edit it. Usually the hook.',
+  inp='A brand brief and a creator\'s tone', out='A first script draft',
   facts=[('Modes','One creator, a whole batch in one pass, or saved presets for creators you work with often'),
          ('Export','Google Docs or a .doc file'),
          ('Safety net','Falls back to local templates when the AI is unavailable, so it never returns nothing'),
          ('Built with','Cloudflare Workers, Claude API')],
   specimen=f'''    <div class="specimen">
-      <div class="win-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-title">Brief {ARROW_H} Script</span><span class="win-kind">Interactive demo</span></div>
+      <div class="win-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-title">First Take</span><span class="win-kind">Interactive demo</span></div>
       <div class="specimen-bar">
         <div class="picker" id="style-picker">
           <span>Creator tone</span>
@@ -160,25 +166,26 @@ TOOLS = [
       </div>
     </div>''',
   actions='''    <div class="actions">
-      <a class="open" href="https://brief-to-script.hunkoyura.workers.dev/" target="_blank" rel="noopener">Open Brief to Script ARROWH</a>
+      <a class="open" href="https://brief-to-script.hunkoyura.workers.dev/" target="_blank" rel="noopener">Open the app ARROWH</a>
       <a class="src" href="https://github.com/hunkoyura-ops/brief-to-script" target="_blank" rel="noopener">View source on GitHub</a>
     </div>''',
   story=[
-   ('Why it exists', '<p>Writing a script for one creator used to take me 15 to 20 minutes, and every creator on a campaign needs their own, in their own voice. The brief stays the same. Only the voice changes.</p><p>That is repetitive work with a clear pattern, so I built a tool for it.</p>'),
-   ('What goes in, what comes out', '<p>You set the brand or product, the key message, the platform (Stories, TikTok, Reels or Shorts), the video length (15, 30 or 60 seconds), the creator\'s tone and the style of the call to action: a soft mention, a promo code push, link in bio or an app install.</p><p>Back comes a script on a timeline. Each beat has the spoken line and a cue for on-screen text. A caption and hashtags come with it. Drafts can be saved to a library, opened in Google Docs or downloaded as a .doc file.</p>'),
+   ('Why it exists', '<p>One creator script used to take me 15 to 20 minutes. Every creator on a campaign needs their own, in their own voice. The brief stays the same. Only the voice changes.</p><p>That is repetitive work with a clear pattern, so I built a tool for it.</p>'),
+   ('What goes in, what comes out', '<p>You set the brand or product, the key message, the platform (Stories, TikTok, Reels or Shorts), the video length (15, 30 or 60 seconds), the creator\'s tone and the call to action: a soft mention, a promo code push, link in bio or an app install.</p><p>Back comes a script on a timeline. Each beat has the spoken line and a cue for on-screen text. A caption and hashtags come with it. Drafts can be saved to a library, opened in Google Docs or downloaded as a .doc file.</p>'),
    ('Decisions I made', '<ul><li><b>It never returns nothing.</b> Requests go through my own backend, a Cloudflare Worker that calls the Claude API. If the AI is unavailable, the tool falls back to local templates.</li><li><b>The script has to fit the clock.</b> The prompt holds the text to a speaking-pace budget for the chosen length.</li><li><b>No invented facts.</b> The model may not make up claims about the product that are not in the brief.</li><li><b>Disclosure stays a human job.</b> The tool reminds you about the paid partnership label or #ad, and does not add it for you.</li><li><b>A draft is a draft.</b> I still edit every one before it goes out, usually the hook.</li></ul>')]),
- dict(slug='post-to-report', a='Post', b='Report', status='Live, team access', wip=False,
-  title='Post to Report: creator screenshots into a campaign report, by Yurii Hunko',
-  line='Reads the stats from a creator\'s screenshot and builds the campaign report.',
-  desc='Reads post stats from creator screenshots, holds impossible numbers for manual review and builds the campaign report for the brand.',
-  lede='Reads the stats from a creator\'s screenshot and builds the campaign report for the brand. Anything that can\'t be true is held back for a person to check, with the reason attached.',
+ dict(slug='post-to-report', name='Receipts', lead='', mark='Receipts', plain='Screenshot in. Report out.',
+  status='Live, team access', wip=False,
+  title='Receipts: creator screenshots into a campaign report, by Yurii Hunko',
+  line='Numbers from a creator\'s screenshot, filed into the campaign report. Suspicious ones are held back.',
+  desc='Receipts reads post stats from creator screenshots, holds impossible numbers for manual review and builds the campaign report for the brand.',
+  lede='Creators send screenshots of their stats. I used to retype the numbers. This reads views, reach, likes, comments, shares and saves, and builds the campaign report for the brand. Anything that can\'t be true is held back for a person to check, with the reason attached.',
   inp='A screenshot of a creator\'s stats', out='A checked campaign report',
   facts=[('Reads','Views, reach, likes, comments, shares, saves'),
          ('Two views','By campaign, with totals and a written summary. By creator, across every campaign they did'),
          ('Checks','Likes above views, engagement over 100%, reach far beyond the follower count'),
          ('Built with','Node.js, Claude Vision, Railway. Creator profiles are plain arithmetic, no AI call')],
   specimen=f'''    <div class="specimen">
-      <div class="win-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-title">Post {ARROW_H} Report</span><span class="win-kind">Interactive demo</span></div>
+      <div class="win-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-title">Receipts</span><span class="win-kind">Interactive demo</span></div>
       <div class="specimen-bar">
         <div class="picker" id="shot-picker">
           <span>Screenshot</span>
@@ -200,18 +207,19 @@ TOOLS = [
       </div>
     </div>''',
   actions='''    <div class="actions">
-      <a class="open" href="https://post-tracker-simple-production.up.railway.app" target="_blank" rel="noopener">Open Post to Report ARROWH</a>
+      <a class="open" href="https://post-tracker-simple-production.up.railway.app" target="_blank" rel="noopener">Open the app ARROWH</a>
       <a class="src" href="https://github.com/hunkoyura-ops/post-tracker-simple" target="_blank" rel="noopener">View source on GitHub</a>
     </div>
     <p class="aside">The tool asks you to sign in. Access is limited to my team.</p>''',
   story=[
    ('Why it exists', '<p>Creators send screenshots of their stats, and I used to retype the numbers into a spreadsheet. It is slow, and one mistyped digit ends up in a report the brand reads.</p>'),
-   ('What goes in, what comes out', '<p>You upload the screenshot. The tool reads views, reach, likes, comments, shares and saves, and files them under the campaign and the creator.</p><p>The campaign view shows total views and reach, the average engagement rate and a written conclusion: top performers, anomalies, recommendations. The creator view is a profile across every campaign, with each post and its engagement rate, so you can see who delivers every time and not only once.</p>'),
+   ('What goes in, what comes out', '<p>You upload the screenshot. The tool reads views, reach, likes, comments, shares and saves, and files them under the campaign and the creator.</p><p>The campaign view shows total views and reach, the average engagement rate and a written conclusion: top performers, anomalies, recommendations. The creator view is a profile across every campaign, with each post and its engagement rate, so you can see who delivers every time, not only once.</p>'),
    ('Decisions I made', '<ul><li><b>A recognition error must not reach the brand.</b> Every reading passes a validation layer. More likes than views, engagement above 100%, reach more than 20 times the follower count, a negative value: any of these sends the record to a manual review queue with the reason written out.</li><li><b>Clean records go straight through.</b> The queue only holds what needs a person.</li><li><b>No reach metric, no guess.</b> If the tool cannot read views, reach or impressions at all, it asks for manual input.</li><li><b>Creator profiles use no AI.</b> They are local arithmetic, so they open instantly and cost nothing in API quota.</li></ul>')]),
- dict(slug='inbox-to-triage', a='Inbox', b='Triage', status='Live in n8n', wip=False,
-  title='Inbox to Triage: creator replies sorted, draft answers in Gmail, by Yurii Hunko',
-  line='Sorts creator replies after outreach and leaves a draft answer in Gmail.',
-  desc='An n8n automation that sorts creator replies by intent, extracts prices and deadlines, and leaves a draft answer in Gmail. Nothing is sent without me.',
+ dict(slug='inbox-to-triage', name="Who's In", lead="Who's", mark='In', plain='Replies in. Drafts out.',
+  status='Live in n8n', wip=False,
+  title="Who's In: creator replies sorted, draft answers in Gmail, by Yurii Hunko",
+  line='Which creators are interested, negotiating or out, with a draft answer left in Gmail. Nothing is sent without me.',
+  desc="Who's In sorts creator replies by intent, extracts prices and deadlines, and leaves a draft answer in Gmail. Nothing is sent without me.",
   lede='After outreach the replies pile up and the good ones get lost. This sorts each one by what the creator wants, pulls out the specifics and leaves a draft answer in Gmail. Nothing is sent without me.',
   inp='A pile of creator replies', out='Sorted replies and draft answers',
   facts=[('Sorts into','Interested, negotiating, question, declined, spam'),
@@ -219,7 +227,7 @@ TOOLS = [
          ('Guardrails','The model may not invent budgets or dates. A malformed answer gets logged, the flow keeps running'),
          ('Built with','n8n, Claude API, Gmail, Google Sheets')],
   specimen=f'''    <div class="specimen">
-      <div class="win-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-title">Inbox {ARROW_H} Triage</span><span class="win-kind">Interactive demo</span></div>
+      <div class="win-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-title">Who's In</span><span class="win-kind">Interactive demo</span></div>
       <div class="specimen-bar">
         <span>Pick a reply</span>
         <span class="sample">Sample data</span>
@@ -231,7 +239,7 @@ TOOLS = [
         </div>
         ARROWH
         <div class="paper out" aria-live="polite">
-          <h3>After triage</h3>
+          <h3>Sorted reply</h3>
           <div class="swap" id="mail-out">{MAIL_OUT}</div>
         </div>
       </div>
@@ -241,17 +249,18 @@ TOOLS = [
    ('Why it exists', '<p>After creator outreach, dozens of replies land in the inbox. Some creators are interested, some negotiate the price, some decline, some write off-topic. Sorting them by hand is half an hour a day of reading and copying into a spreadsheet, and the hot replies get lost among the rest.</p>'),
    ('The flow, step by step', '<ol><li>Gmail picks up a new email with the creators label.</li><li>Claude classifies the intent, sets a priority and extracts the creator\'s name, quoted prices, deadlines and questions.</li><li>A switch branches by category.</li><li>For substantive replies, Claude writes a draft answer. Declines and spam skip this step.</li><li>The result is logged to a Google Sheet.</li><li>The draft is saved to Gmail Drafts.</li></ol>'),
    ('Decisions I made', '<ul><li><b>A draft, not an auto-send.</b> Automating the last step is easy, but a mistake in a conversation with a creator costs more than the minute saved.</li><li><b>Direct API calls instead of ready-made nodes.</b> Claude is called through an HTTP request, which gives full control over the prompt and parameters.</li><li><b>Errors are handled, not hoped away.</b> If the model returns something other than JSON, the flow logs the problem and keeps running. The switch has a fallback for an unexpected category.</li><li><b>No invented terms.</b> The model is forbidden to make up budgets, deadlines or conditions that are not in the email. What is missing gets marked as needing clarification.</li></ul>')]),
- dict(slug='search-to-shortlist', a='Search', b='Shortlist', status='In progress', wip=True,
-  title='Search to Shortlist: campaign criteria into a ranked creator list, by Yurii Hunko',
-  line='Campaign criteria in, a ranked list of creators to write to out.',
-  desc='A creator search tool in progress: campaign criteria in, a ranked shortlist of creators out.',
-  lede='Building a shortlist by hand means hours of scrolling. This takes the criteria for a campaign and returns a ranked list of creators worth writing to.',
+ dict(slug='search-to-shortlist', name='Casting Call', lead='Casting', mark='Call', plain='Criteria in. Shortlist out.',
+  status='In progress', wip=True,
+  title='Casting Call: campaign criteria into a ranked creator list, by Yurii Hunko',
+  line='Campaign criteria toward a ranked list of creators worth writing to. Still being built.',
+  desc='Casting Call is a creator search tool in progress: campaign criteria in, a ranked shortlist of creators out.',
+  lede='Building a shortlist by hand means hours of scrolling. This takes the criteria for a campaign and is being built to return a ranked list of creators worth writing to. It is not finished. The preview shows the intended result.',
   inp='Campaign criteria', out='A ranked shortlist, best fit first',
   facts=[('Takes','Platform, niche, audience size, engagement rate, location'),
          ('Returns','A ranked list, best fit first'),
          ('Status','Being built. The preview shows the intended result')],
   specimen=f'''    <div class="specimen">
-      <div class="win-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-title">Search {ARROW_H} Shortlist</span><span class="win-kind">Design preview</span></div>
+      <div class="win-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-title">Casting Call</span><span class="win-kind">Design preview</span></div>
       <div class="specimen-bar">
         <span class="dup-label">Design preview</span>
         <span class="sample">Sample data</span>
@@ -309,7 +318,7 @@ PREVIEWS = {
 def status(t):
     return f'<span class="status{" wip" if t["wip"] else ""}">{t["status"]}</span>'
 
-TICK = ''.join(f'<span>{t["a"]} {ARROW_H} {t["b"]}</span><span class="sep">/</span>' for t in TOOLS)
+TICK = ''.join(f'<span>{t["name"]}</span><span class="sep">/</span>' for t in TOOLS)
 TICKER = f'''  <div class="ticker" aria-hidden="true">
     <div class="ticker-track">{TICK}{TICK}{TICK}{TICK}</div>
   </div>'''
@@ -319,7 +328,7 @@ rows = ''
 for i, t in enumerate(TOOLS):
     rows += f'''    <a class="entry" href="/{t['slug']}/">
       <span class="num">0{i+1}</span>
-      <h3>{t['a']} {ARROW} {t['b']}</h3>
+      <h3><span class="tool-name">{name_html(t)}</span><span class="tool-plain">{t['plain']}</span></h3>
       <p>{t['line']}</p>
       {status(t)}
       {PREVIEWS[t['slug']]}
@@ -328,7 +337,7 @@ for i, t in enumerate(TOOLS):
 '''
 
 home = head('Messy in, finished out: influencer marketing tools by Yurii Hunko',
-            'I build tools for the routine parts of influencer marketing: script drafts, campaign reports, reply triage and creator search. A person makes the final call.',
+            'I build tools for the routine parts of influencer marketing: first script drafts, campaign reports from screenshots, sorted creator replies, and creator search. A person makes the final call.',
             '/', 'home') + f'''
 <main id="main">
 
@@ -349,7 +358,7 @@ home = head('Messy in, finished out: influencer marketing tools by Yurii Hunko',
         <p class="hero-meta"><span><b>03</b> live</span><span><b>01</b> in progress</span></p>
       </div>
 
-      <div class="machine" aria-label="Brief to Script demo, sample data">
+      <div class="machine" aria-label="First Take demo, sample data">
         <div class="scraps" aria-hidden="true">
           <span class="scrap s1">brief: pebble bottle, reels 30s</span>
           <span class="scrap s2">tone: ???</span>
@@ -358,7 +367,7 @@ home = head('Messy in, finished out: influencer marketing tools by Yurii Hunko',
         </div>
         <div class="machine-arrow" aria-hidden="true">{ARROW_H}</div>
         <div class="specimen compact">
-          <div class="win-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-title">Brief {ARROW_H} Script</span><span class="win-kind">Try a tone</span></div>
+          <div class="win-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-title">First Take</span><span class="win-kind">Try a tone</span></div>
           <div class="specimen-bar">
             <div class="picker" id="style-picker">
               <span>Creator tone</span>
@@ -373,7 +382,7 @@ home = head('Messy in, finished out: influencer marketing tools by Yurii Hunko',
             <h3>Script draft</h3>
             <div class="swap" id="script-out">{CALM}</div>
           </div>
-          <a class="machine-link" href="/brief-to-script/">Open the Brief to Script page {ARROW_H}</a>
+          <a class="machine-link" href="/brief-to-script/">Open the First Take page {ARROW_H}</a>
         </div>
       </div>
     </div>
@@ -422,9 +431,10 @@ for i,t in enumerate(TOOLS):
     </div>
 
     <div class="tool-head">
-      <h1 class="display"><span class="w-in">{t['a']}</span><span class="w-line2">{ARROW} <span class="w-out">{t['b']}</span></span></h1>
+      <h1 class="display">{name_html(t)}</h1>
       {status(t)}
     </div>
+    <p class="tool-plain">{t['plain']}</p>
     <p class="io"><span><b>In</b> {t['inp']}</span><span class="io-arrow" aria-hidden="true">{ARROW_H}</span><span><b>Out</b> {t['out']}</span></p>
 
     <div class="tool-body">
@@ -444,7 +454,8 @@ for i,t in enumerate(TOOLS):
   <a class="next" href="/{nxt['slug']}/">
     <span class="wrap next-in">
       <span class="next-label">Next tool</span>
-      <strong class="display">{nxt['a']} {ARROW} {nxt['b']}</strong>
+      <strong class="display">{name_html(nxt)}</strong>
+      <span class="next-plain">{nxt['plain']}</span>
       <span class="go" aria-hidden="true">{ARROW_H}</span>
     </span>
   </a>

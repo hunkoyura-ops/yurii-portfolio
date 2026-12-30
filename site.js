@@ -34,7 +34,7 @@
     group.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
   }
 
-  /* Brief to Script */
+  /* First Take */
   var scriptOut = document.getElementById('script-out');
   if (scriptOut){
     var scripts = {
@@ -86,7 +86,7 @@
     renderScript('calm');
   }
 
-  /* Post to Report */
+  /* Receipts */
   var shotIn = document.getElementById('shot-in'), shotOut = document.getElementById('shot-out');
   if (shotIn && shotOut){
     var shots = {
@@ -124,7 +124,7 @@
     renderShot('clean');
   }
 
-  /* Inbox to Triage */
+  /* Who's In */
   var mailList = document.getElementById('mails'), mailOut = document.getElementById('mail-out');
   if (mailList && mailOut){
     var mails = [

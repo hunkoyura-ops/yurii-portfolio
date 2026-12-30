@@ -3,19 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Inbox to Triage: creator replies sorted, draft answers in Gmail, by Yurii Hunko</title>
-<meta name="description" content="An n8n automation that sorts creator replies by intent, extracts prices and deadlines, and leaves a draft answer in Gmail. Nothing is sent without me.">
+<title>Who's In: creator replies sorted, draft answers in Gmail, by Yurii Hunko</title>
+<meta name="description" content="Who's In sorts creator replies by intent, extracts prices and deadlines, and leaves a draft answer in Gmail. Nothing is sent without me.">
 <link rel="canonical" href="https://hunkoyura.com/inbox-to-triage/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hunkoyura.com/inbox-to-triage/">
-<meta property="og:title" content="Inbox to Triage: creator replies sorted, draft answers in Gmail, by Yurii Hunko">
-<meta property="og:description" content="An n8n automation that sorts creator replies by intent, extracts prices and deadlines, and leaves a draft answer in Gmail. Nothing is sent without me.">
+<meta property="og:title" content="Who's In: creator replies sorted, draft answers in Gmail, by Yurii Hunko">
+<meta property="og:description" content="Who's In sorts creator replies by intent, extracts prices and deadlines, and leaves a draft answer in Gmail. Nothing is sent without me.">
 <meta property="og:image" content="https://hunkoyura.com/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Inbox to Triage: creator replies sorted, draft answers in Gmail, by Yurii Hunko">
-<meta name="twitter:description" content="An n8n automation that sorts creator replies by intent, extracts prices and deadlines, and leaves a draft answer in Gmail. Nothing is sent without me.">
+<meta name="twitter:title" content="Who's In: creator replies sorted, draft answers in Gmail, by Yurii Hunko">
+<meta name="twitter:description" content="Who's In sorts creator replies by intent, extracts prices and deadlines, and leaves a draft answer in Gmail. Nothing is sent without me.">
 <meta name="twitter:image" content="https://hunkoyura.com/og.jpg">
 <meta name="theme-color" content="#0B0B0C" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#F1F1EC" media="(prefers-color-scheme: light)">
@@ -27,7 +27,7 @@
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="preload" href="/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=091a07d837f0">
+<link rel="stylesheet" href="/styles.css?v=9b1cbd813a7b">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8R37BRJNRV"></script>
 <script>
@@ -74,9 +74,10 @@
     </div>
 
     <div class="tool-head">
-      <h1 class="display"><span class="w-in">Inbox</span><span class="w-line2"><svg class="arrow" role="img" aria-label="to"><use href="#arrow"/></svg> <span class="w-out">Triage</span></span></h1>
+      <h1 class="display"><span class="name-lead">Who's</span> <em>In</em></h1>
       <span class="status">Live in n8n</span>
     </div>
+    <p class="tool-plain">Replies in. Drafts out.</p>
     <p class="io"><span><b>In</b> A pile of creator replies</span><span class="io-arrow" aria-hidden="true"><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></span><span><b>Out</b> Sorted replies and draft answers</span></p>
 
     <div class="tool-body">
@@ -90,7 +91,7 @@
     </div>
 
     <div class="specimen">
-      <div class="win-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-title">Inbox <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg> Triage</span><span class="win-kind">Interactive demo</span></div>
+      <div class="win-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-title">Who's In</span><span class="win-kind">Interactive demo</span></div>
       <div class="specimen-bar">
         <span>Pick a reply</span>
         <span class="sample">Sample data</span>
@@ -102,7 +103,7 @@
         </div>
         <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
         <div class="paper out" aria-live="polite">
-          <h3>After triage</h3>
+          <h3>Sorted reply</h3>
           <div class="swap" id="mail-out"><div class="tagline"><span class="tag">Interested</span><span class="tag soft">High priority</span></div><div class="row" style="border-top:0"><span>Message</span><span>Sounds great, I am in. When do you need the first draft?</span></div><div class="row"><span>Pulled out</span><span>Asks for the draft deadline</span></div><div class="draft"><small>Draft reply</small>Hi Anna, glad you are in. I will send the brief today. The first draft is due <em>deadline needed from you</em>.</div><p class="note">Draft saved in Gmail, logged to the sheet. Not sent.</p></div>
         </div>
       </div>
@@ -129,7 +130,8 @@
   <a class="next" href="/search-to-shortlist/">
     <span class="wrap next-in">
       <span class="next-label">Next tool</span>
-      <strong class="display">Search <svg class="arrow" role="img" aria-label="to"><use href="#arrow"/></svg> Shortlist</strong>
+      <strong class="display"><span class="name-lead">Casting</span> <em>Call</em></strong>
+      <span class="next-plain">Criteria in. Shortlist out.</span>
       <span class="go" aria-hidden="true"><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></span>
     </span>
   </a>
@@ -138,6 +140,6 @@
 
 </main>
 
-<script src="/site.js?v=06c379c695d8"></script>
+<script src="/site.js?v=f893205bb94f"></script>
 </body>
 </html>
