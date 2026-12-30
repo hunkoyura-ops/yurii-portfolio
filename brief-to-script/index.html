@@ -3,31 +3,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Brief to Script, a tool by Yurii Hunko</title>
-<meta name="description" content="Turns a brand brief and a creator's tone into a timecoded script draft with hook, body, proof and call to action.">
+<title>Brief to Script: timecoded script drafts in the creator's voice, by Yurii Hunko</title>
+<meta name="description" content="A brand brief and a creator's tone go in, a timecoded script draft comes out: hook, body, proof and call to action. Live, and the final edit stays with a person.">
 <link rel="canonical" href="https://hunkoyura.com/brief-to-script/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hunkoyura.com/brief-to-script/">
-<meta property="og:title" content="Brief to Script, a tool by Yurii Hunko">
-<meta property="og:description" content="Turns a brand brief and a creator's tone into a timecoded script draft with hook, body, proof and call to action.">
+<meta property="og:title" content="Brief to Script: timecoded script drafts in the creator's voice, by Yurii Hunko">
+<meta property="og:description" content="A brand brief and a creator's tone go in, a timecoded script draft comes out: hook, body, proof and call to action. Live, and the final edit stays with a person.">
 <meta property="og:image" content="https://hunkoyura.com/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Brief to Script, a tool by Yurii Hunko">
-<meta name="twitter:description" content="Turns a brand brief and a creator's tone into a timecoded script draft with hook, body, proof and call to action.">
+<meta name="twitter:title" content="Brief to Script: timecoded script drafts in the creator's voice, by Yurii Hunko">
+<meta name="twitter:description" content="A brand brief and a creator's tone go in, a timecoded script draft comes out: hook, body, proof and call to action. Live, and the final edit stays with a person.">
 <meta name="twitter:image" content="https://hunkoyura.com/og.jpg">
-<meta name="theme-color" content="#12382C" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#F4EEDC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0B0C" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F1F1EC" media="(prefers-color-scheme: light)">
 <meta name="color-scheme" content="dark light">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8R37BRJNRV"></script>
@@ -39,7 +38,7 @@
   gtag('config', 'G-8R37BRJNRV');
 </script>
 </head>
-<body>
+<body class="tool-page">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="arrow" viewBox="0 0 26 20">
@@ -53,24 +52,33 @@
   </symbol>
 </svg>
 
-<header class="wrap top">
-  <a class="name" href="/">Yurii Hunko</a>
-  <nav aria-label="Site">
-    <a href="/#tools">Tools</a>
-    <a href="/#contact">Contact</a>
-    <button type="button" class="theme" id="theme-toggle" aria-label="Switch theme">Light</button>
-  </nav>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="name" href="/"><span class="mark" aria-hidden="true">YH</span>Yurii Hunko</a>
+    <nav aria-label="Site">
+      <a href="/#tools">Tools</a>
+      <a href="/#contact">Contact</a>
+      <button type="button" class="theme" id="theme-toggle" aria-label="Switch theme">Light</button>
+    </nav>
+  </div>
 </header>
 
-<main class="wrap">
+<main id="main">
 
-  <a class="back" href="/#tools"><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg> All tools</a>
+  <section class="tool wrap">
+    <div class="tool-top">
+      <a class="back" href="/#tools"><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg> All tools</a>
+      <span class="kicker">Tool 01 / 04</span>
+    </div>
 
-  <section class="tool">
     <div class="tool-head">
-      <h1>Brief <svg class="arrow" role="img" aria-label="to"><use href="#arrow"/></svg> Script</h1>
+      <h1 class="display"><span class="w-in">Brief</span><span class="w-line2"><svg class="arrow" role="img" aria-label="to"><use href="#arrow"/></svg> <span class="w-out">Script</span></span></h1>
       <span class="status">Live</span>
     </div>
+    <p class="io"><span><b>In</b> A brand brief and a creator's tone</span><span class="io-arrow" aria-hidden="true"><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></span><span><b>Out</b> A timecoded script draft</span></p>
+
     <div class="tool-body">
       <p class="lede">Turns a brand brief and a creator's tone into a timecoded script draft: hook, body, proof and call to action, with on-screen text, a caption and hashtags.</p>
       <dl class="facts">
@@ -82,6 +90,7 @@
     </div>
 
     <div class="specimen">
+      <div class="win-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-title">Brief <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg> Script</span><span class="win-kind">Interactive demo</span></div>
       <div class="specimen-bar">
         <div class="picker" id="style-picker">
           <span>Creator tone</span>
@@ -89,10 +98,10 @@
           <button type="button" aria-pressed="false" data-style="fast">Fast, jump cuts</button>
           <button type="button" aria-pressed="false" data-style="dry">Dry humor</button>
         </div>
-        <span>Sample data</span>
+        <span class="sample">Sample data</span>
       </div>
       <div class="flow">
-        <div class="paper">
+        <div class="paper in">
           <h3>Brief</h3>
           <div class="row"><span>Brand</span><span>Pebble, a reusable bottle</span></div>
           <div class="row"><span>Platform</span><span>Reels, 30 seconds</span></div>
@@ -102,9 +111,9 @@
           <p class="note">Same brief, different creator. Change the tone and the script is rewritten in their voice.</p>
         </div>
         <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
-        <div class="paper" aria-live="polite">
+        <div class="paper out" aria-live="polite">
           <h3>Script draft</h3>
-          <div class="swap" id="script-out"></div>
+          <div class="swap" id="script-out"><div class="beat"><div class="when"><b>Hook</b>0:00</div><div><div class="say">I stopped buying water on the go a while back. This is why.</div><span class="screen">On screen: No more plastic bottles</span></div></div><div class="beat"><div class="when"><b>Body</b>0:04</div><div><div class="say">This is Pebble. I fill it at home in the morning and it is still cold when I head back in the evening.</div><span class="screen">On screen: Cold all day</span></div></div><div class="beat"><div class="when"><b>Proof</b>0:16</div><div><div class="say">I left it in the car at noon on purpose. The ice was still there at six.</div><span class="screen">On screen: Ice at 6 pm</span></div></div><div class="beat"><div class="when"><b>CTA</b>0:24</div><div><div class="say">Code MILA gets you a discount. The link is in my bio.</div><span class="screen">On screen: Code MILA</span></div></div><p class="note">Caption: Cold water from morning to evening. Code MILA. #ad #pebblepartner</p></div>
         </div>
       </div>
     </div>
@@ -115,25 +124,30 @@
     </div>
   </section>
 
-  <section class="story">
-    <h2>Why it exists</h2>
+  <div class="stories">
+  <section class="story wrap">
+    <div class="story-head"><span class="num">01</span><h2>Why it exists</h2></div>
     <div class="prose"><p>Writing a script for one creator used to take me 15 to 20 minutes, and every creator on a campaign needs their own, in their own voice. The brief stays the same. Only the voice changes.</p><p>That is repetitive work with a clear pattern, so I built a tool for it.</p></div>
   </section>
-  <section class="story">
-    <h2>What goes in, what comes out</h2>
+  <section class="story wrap">
+    <div class="story-head"><span class="num">02</span><h2>What goes in, what comes out</h2></div>
     <div class="prose"><p>You set the brand or product, the key message, the platform (Stories, TikTok, Reels or Shorts), the video length (15, 30 or 60 seconds), the creator's tone and the style of the call to action: a soft mention, a promo code push, link in bio or an app install.</p><p>Back comes a script on a timeline. Each beat has the spoken line and a cue for on-screen text. A caption and hashtags come with it. Drafts can be saved to a library, opened in Google Docs or downloaded as a .doc file.</p></div>
   </section>
-  <section class="story">
-    <h2>Decisions I made</h2>
+  <section class="story wrap">
+    <div class="story-head"><span class="num">03</span><h2>Decisions I made</h2></div>
     <div class="prose"><ul><li><b>It never returns nothing.</b> Requests go through my own backend, a Cloudflare Worker that calls the Claude API. If the AI is unavailable, the tool falls back to local templates.</li><li><b>The script has to fit the clock.</b> The prompt holds the text to a speaking-pace budget for the chosen length.</li><li><b>No invented facts.</b> The model may not make up claims about the product that are not in the brief.</li><li><b>Disclosure stays a human job.</b> The tool reminds you about the paid partnership label or #ad, and does not add it for you.</li><li><b>A draft is a draft.</b> I still edit every one before it goes out, usually the hook.</li></ul></div>
   </section>
+  </div>
 
   <a class="next" href="/post-to-report/">
-    <span>Next tool</span>
-    <strong>Post <svg class="arrow" role="img" aria-label="to"><use href="#arrow"/></svg> Report</strong>
+    <span class="wrap next-in">
+      <span class="next-label">Next tool</span>
+      <strong class="display">Post <svg class="arrow" role="img" aria-label="to"><use href="#arrow"/></svg> Report</strong>
+      <span class="go" aria-hidden="true"><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></span>
+    </span>
   </a>
 
-  <footer class="foot">© 2026 Yurii Hunko</footer>
+  <footer class="foot wrap"><span>© 2026 Yurii Hunko</span><a href="/#contact">Contact</a></footer>
 
 </main>
 
