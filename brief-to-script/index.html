@@ -4,18 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>First Take: a first script draft in the creator's voice, by Yurii Hunko</title>
-<meta name="description" content="First Take turns a brand brief and a creator's tone into a first script draft: hook, body, proof and call to action. Live, and I still make the final edit.">
+<meta name="description" content="First Take writes a first script draft from a brief and a creator's tone. The draft is timed beat by beat. I still edit every one, usually the hook.">
 <link rel="canonical" href="https://hunkoyura.com/brief-to-script/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hunkoyura.com/brief-to-script/">
 <meta property="og:title" content="First Take: a first script draft in the creator's voice, by Yurii Hunko">
-<meta property="og:description" content="First Take turns a brand brief and a creator's tone into a first script draft: hook, body, proof and call to action. Live, and I still make the final edit.">
+<meta property="og:description" content="First Take writes a first script draft from a brief and a creator's tone. The draft is timed beat by beat. I still edit every one, usually the hook.">
 <meta property="og:image" content="https://hunkoyura.com/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="First Take: a first script draft in the creator's voice, by Yurii Hunko">
-<meta name="twitter:description" content="First Take turns a brand brief and a creator's tone into a first script draft: hook, body, proof and call to action. Live, and I still make the final edit.">
+<meta name="twitter:description" content="First Take writes a first script draft from a brief and a creator's tone. The draft is timed beat by beat. I still edit every one, usually the hook.">
 <meta name="twitter:image" content="https://hunkoyura.com/og.jpg">
 <meta name="theme-color" content="#0B0B0C" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#F1F1EC" media="(prefers-color-scheme: light)">
@@ -81,7 +81,7 @@
     <p class="io"><span><b>In</b> A brand brief and a creator's tone</span><span class="io-arrow" aria-hidden="true"><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></span><span><b>Out</b> A first script draft</span></p>
 
     <div class="tool-body">
-      <p class="lede">Give me a brand brief and a creator's tone, and I get back a first script draft on a timeline: hook, body, proof and call to action, with on-screen text, a caption and hashtags. I still edit it. Usually the hook.</p>
+      <p class="lede">Give me a brief and a creator's tone. You get a first draft, timed beat by beat. I still edit every one, usually the hook.</p>
       <dl class="facts">
         <div><dt>Modes</dt><dd>One creator, a whole batch in one pass, or saved presets for creators you work with often</dd></div>
         <div><dt>Export</dt><dd>Google Docs or a .doc file</dd></div>
@@ -109,7 +109,7 @@
           <div class="row"><span>Message</span><span>Keeps drinks cold all day</span></div>
           <div class="row"><span>CTA</span><span>Promo code push</span></div>
           <div class="row"><span>Tone</span><span id="tone-echo">Calm, talks to camera</span></div>
-          <p class="note">Same brief, different creator. Change the tone and the script is rewritten in their voice.</p>
+          <p class="note">Same brief, different creator. Change the tone and the script follows their voice.</p>
         </div>
         <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
         <div class="paper out" aria-live="polite">
@@ -128,15 +128,15 @@
   <div class="stories">
   <section class="story wrap">
     <div class="story-head"><span class="num">01</span><h2>Why it exists</h2></div>
-    <div class="prose"><p>One creator script used to take me 15 to 20 minutes. Every creator on a campaign needs their own, in their own voice. The brief stays the same. Only the voice changes.</p><p>That is repetitive work with a clear pattern, so I built a tool for it.</p></div>
+    <div class="prose"><p>One script used to take me 15 to 20 minutes. Each creator on a campaign needs their own, in their own voice. The brief stays the same. Only the voice changes.</p><p>That work repeats, and the pattern is clear. So I built a tool for it.</p></div>
   </section>
   <section class="story wrap">
     <div class="story-head"><span class="num">02</span><h2>What goes in, what comes out</h2></div>
-    <div class="prose"><p>You set the brand or product, the key message, the platform (Stories, TikTok, Reels or Shorts), the video length (15, 30 or 60 seconds), the creator's tone and the call to action: a soft mention, a promo code push, link in bio or an app install.</p><p>Back comes a script on a timeline. Each beat has the spoken line and a cue for on-screen text. A caption and hashtags come with it. Drafts can be saved to a library, opened in Google Docs or downloaded as a .doc file.</p></div>
+    <div class="prose"><p>You set the brand or product, the key message, the platform (Stories, TikTok, Reels or Shorts), the length (15, 30 or 60 seconds), the creator's tone, and the call to action: a soft mention, a promo code push, link in bio, or an app install.</p><p>You get a script on a timeline. Each beat has the spoken line and a cue for on-screen text. A caption and hashtags come with it. You can save drafts to a library, open them in Google Docs, or download a .doc file.</p></div>
   </section>
   <section class="story wrap">
     <div class="story-head"><span class="num">03</span><h2>Decisions I made</h2></div>
-    <div class="prose"><ul><li><b>It never returns nothing.</b> Requests go through my own backend, a Cloudflare Worker that calls the Claude API. If the AI is unavailable, the tool falls back to local templates.</li><li><b>The script has to fit the clock.</b> The prompt holds the text to a speaking-pace budget for the chosen length.</li><li><b>No invented facts.</b> The model may not make up claims about the product that are not in the brief.</li><li><b>Disclosure stays a human job.</b> The tool reminds you about the paid partnership label or #ad, and does not add it for you.</li><li><b>A draft is a draft.</b> I still edit every one before it goes out, usually the hook.</li></ul></div>
+    <div class="prose"><ul><li><b>It never comes back empty.</b> The request goes through my own backend: a Cloudflare Worker that calls the Claude API. If the AI is down, the tool falls back to local templates.</li><li><b>The script has to fit the clock.</b> The prompt keeps the text inside a speaking-pace budget for the length you chose.</li><li><b>No invented facts.</b> The model may not make up product claims that are not in the brief.</li><li><b>Disclosure stays with a person.</b> The tool reminds you about the paid partnership label or #ad. It does not add it for you.</li><li><b>A draft is still a draft.</b> I edit every one before it goes out.</li></ul></div>
   </section>
   </div>
 

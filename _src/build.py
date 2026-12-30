@@ -129,9 +129,9 @@ TOOLS = [
  dict(slug='brief-to-script', name='First Take', lead='First', mark='Take', plain='Brief in. Script out.',
   status='Live', wip=False,
   title='First Take: a first script draft in the creator\'s voice, by Yurii Hunko',
-  line='A brand brief and a creator\'s tone in. A first script draft out. I still edit it before it goes out.',
-  desc='First Take turns a brand brief and a creator\'s tone into a first script draft: hook, body, proof and call to action. Live, and I still make the final edit.',
-  lede='Give me a brand brief and a creator\'s tone, and I get back a first script draft on a timeline: hook, body, proof and call to action, with on-screen text, a caption and hashtags. I still edit it. Usually the hook.',
+  line='A brief and a creator\'s tone in. A first draft out, timed beat by beat. I still edit every one.',
+  desc='First Take writes a first script draft from a brief and a creator\'s tone. The draft is timed beat by beat. I still edit every one, usually the hook.',
+  lede='Give me a brief and a creator\'s tone. You get a first draft, timed beat by beat. I still edit every one, usually the hook.',
   inp='A brand brief and a creator\'s tone', out='A first script draft',
   facts=[('Modes','One creator, a whole batch in one pass, or saved presets for creators you work with often'),
          ('Export','Google Docs or a .doc file'),
@@ -156,7 +156,7 @@ TOOLS = [
           <div class="row"><span>Message</span><span>Keeps drinks cold all day</span></div>
           <div class="row"><span>CTA</span><span>Promo code push</span></div>
           <div class="row"><span>Tone</span><span id="tone-echo">Calm, talks to camera</span></div>
-          <p class="note">Same brief, different creator. Change the tone and the script is rewritten in their voice.</p>
+          <p class="note">Same brief, different creator. Change the tone and the script follows their voice.</p>
         </div>
         ARROWH
         <div class="paper out" aria-live="polite">
@@ -170,15 +170,15 @@ TOOLS = [
       <a class="src" href="https://github.com/hunkoyura-ops/brief-to-script" target="_blank" rel="noopener">View source on GitHub</a>
     </div>''',
   story=[
-   ('Why it exists', '<p>One creator script used to take me 15 to 20 minutes. Every creator on a campaign needs their own, in their own voice. The brief stays the same. Only the voice changes.</p><p>That is repetitive work with a clear pattern, so I built a tool for it.</p>'),
-   ('What goes in, what comes out', '<p>You set the brand or product, the key message, the platform (Stories, TikTok, Reels or Shorts), the video length (15, 30 or 60 seconds), the creator\'s tone and the call to action: a soft mention, a promo code push, link in bio or an app install.</p><p>Back comes a script on a timeline. Each beat has the spoken line and a cue for on-screen text. A caption and hashtags come with it. Drafts can be saved to a library, opened in Google Docs or downloaded as a .doc file.</p>'),
-   ('Decisions I made', '<ul><li><b>It never returns nothing.</b> Requests go through my own backend, a Cloudflare Worker that calls the Claude API. If the AI is unavailable, the tool falls back to local templates.</li><li><b>The script has to fit the clock.</b> The prompt holds the text to a speaking-pace budget for the chosen length.</li><li><b>No invented facts.</b> The model may not make up claims about the product that are not in the brief.</li><li><b>Disclosure stays a human job.</b> The tool reminds you about the paid partnership label or #ad, and does not add it for you.</li><li><b>A draft is a draft.</b> I still edit every one before it goes out, usually the hook.</li></ul>')]),
+   ('Why it exists', '<p>One script used to take me 15 to 20 minutes. Each creator on a campaign needs their own, in their own voice. The brief stays the same. Only the voice changes.</p><p>That work repeats, and the pattern is clear. So I built a tool for it.</p>'),
+   ('What goes in, what comes out', '<p>You set the brand or product, the key message, the platform (Stories, TikTok, Reels or Shorts), the length (15, 30 or 60 seconds), the creator\'s tone, and the call to action: a soft mention, a promo code push, link in bio, or an app install.</p><p>You get a script on a timeline. Each beat has the spoken line and a cue for on-screen text. A caption and hashtags come with it. You can save drafts to a library, open them in Google Docs, or download a .doc file.</p>'),
+   ('Decisions I made', '<ul><li><b>It never comes back empty.</b> The request goes through my own backend: a Cloudflare Worker that calls the Claude API. If the AI is down, the tool falls back to local templates.</li><li><b>The script has to fit the clock.</b> The prompt keeps the text inside a speaking-pace budget for the length you chose.</li><li><b>No invented facts.</b> The model may not make up product claims that are not in the brief.</li><li><b>Disclosure stays with a person.</b> The tool reminds you about the paid partnership label or #ad. It does not add it for you.</li><li><b>A draft is still a draft.</b> I edit every one before it goes out.</li></ul>')]),
  dict(slug='post-to-report', name='Receipts', lead='', mark='Receipts', plain='Screenshot in. Report out.',
   status='Live, team access', wip=False,
   title='Receipts: creator screenshots into a campaign report, by Yurii Hunko',
-  line='Numbers from a creator\'s screenshot, filed into the campaign report. Suspicious ones are held back.',
-  desc='Receipts reads post stats from creator screenshots, holds impossible numbers for manual review and builds the campaign report for the brand.',
-  lede='Creators send screenshots of their stats. I used to retype the numbers. This reads views, reach, likes, comments, shares and saves, and builds the campaign report for the brand. Anything that can\'t be true is held back for a person to check, with the reason attached.',
+  line='Creators send screenshots. The tool reads the numbers and builds the report. Anything that doesn\'t add up is held back.',
+  desc='Receipts reads the numbers from creator screenshots, builds the campaign report, and holds anything that doesn\'t add up for a person to check.',
+  lede='Creators send screenshots. I used to retype every number. Now the tool reads them, builds the report and flags anything that doesn\'t add up.',
   inp='A screenshot of a creator\'s stats', out='A checked campaign report',
   facts=[('Reads','Views, reach, likes, comments, shares, saves'),
          ('Two views','By campaign, with totals and a written summary. By creator, across every campaign they did'),
@@ -212,15 +212,15 @@ TOOLS = [
     </div>
     <p class="aside">The tool asks you to sign in. Access is limited to my team.</p>''',
   story=[
-   ('Why it exists', '<p>Creators send screenshots of their stats, and I used to retype the numbers into a spreadsheet. It is slow, and one mistyped digit ends up in a report the brand reads.</p>'),
-   ('What goes in, what comes out', '<p>You upload the screenshot. The tool reads views, reach, likes, comments, shares and saves, and files them under the campaign and the creator.</p><p>The campaign view shows total views and reach, the average engagement rate and a written conclusion: top performers, anomalies, recommendations. The creator view is a profile across every campaign, with each post and its engagement rate, so you can see who delivers every time, not only once.</p>'),
-   ('Decisions I made', '<ul><li><b>A recognition error must not reach the brand.</b> Every reading passes a validation layer. More likes than views, engagement above 100%, reach more than 20 times the follower count, a negative value: any of these sends the record to a manual review queue with the reason written out.</li><li><b>Clean records go straight through.</b> The queue only holds what needs a person.</li><li><b>No reach metric, no guess.</b> If the tool cannot read views, reach or impressions at all, it asks for manual input.</li><li><b>Creator profiles use no AI.</b> They are local arithmetic, so they open instantly and cost nothing in API quota.</li></ul>')]),
+   ('Why it exists', '<p>Retyping screenshot numbers into a spreadsheet is slow. One mistyped digit ends up in a report the brand reads.</p>'),
+   ('What goes in, what comes out', '<p>You upload the screenshot. The tool reads views, reach, likes, comments, shares and saves, then files them under the campaign and the creator.</p><p>The campaign view shows total views and reach, the average engagement rate, and a written conclusion: top performers, anomalies, recommendations. The creator view is a profile across every campaign they did, with each post and its engagement rate. You can see who delivers every time, not only once.</p>'),
+   ('Decisions I made', '<ul><li><b>A misread must not reach the brand.</b> Every reading goes through a check. More likes than views, engagement above 100%, reach more than 20 times the follower count, a negative value: any of these sends the record to a review queue, with the reason written out.</li><li><b>Clean records go straight through.</b> The queue only holds what needs a person.</li><li><b>No reach number, no guess.</b> If the tool cannot read views, reach or impressions at all, it asks for the numbers by hand.</li><li><b>Creator profiles use no AI.</b> They are plain arithmetic, so they open at once and cost nothing in API quota.</li></ul>')]),
  dict(slug='inbox-to-triage', name="Who's In", lead="Who's", mark='In', plain='Replies in. Drafts out.',
   status='Live in n8n', wip=False,
   title="Who's In: creator replies sorted, draft answers in Gmail, by Yurii Hunko",
-  line='Which creators are interested, negotiating or out, with a draft answer left in Gmail. Nothing is sent without me.',
-  desc="Who's In sorts creator replies by intent, extracts prices and deadlines, and leaves a draft answer in Gmail. Nothing is sent without me.",
-  lede='After outreach the replies pile up and the good ones get lost. This sorts each one by what the creator wants, pulls out the specifics and leaves a draft answer in Gmail. Nothing is sent without me.',
+  line='Shows who\'s in, who\'s negotiating and who\'s out. A draft waits in Gmail. I press send.',
+  desc="Who's In sorts creator replies, pulls out prices and deadlines, and leaves a draft in Gmail. I press send.",
+  lede='Outreach goes out, replies pile up, good ones get buried. This shows who\'s in, who\'s negotiating and who\'s out, and leaves a draft in Gmail. I press send.',
   inp='A pile of creator replies', out='Sorted replies and draft answers',
   facts=[('Sorts into','Interested, negotiating, question, declined, spam'),
          ('Pulls out','Quoted prices, deadlines, open questions'),
@@ -246,15 +246,15 @@ TOOLS = [
     </div>''',
   actions='''    <p class="aside">Runs inside my own n8n workspace, so there is no public link. <a class="src" href="https://github.com/hunkoyura-ops/Inbox-Triage" target="_blank" rel="noopener">View the workflow on GitHub</a></p>''',
   story=[
-   ('Why it exists', '<p>After creator outreach, dozens of replies land in the inbox. Some creators are interested, some negotiate the price, some decline, some write off-topic. Sorting them by hand is half an hour a day of reading and copying into a spreadsheet, and the hot replies get lost among the rest.</p>'),
-   ('The flow, step by step', '<ol><li>Gmail picks up a new email with the creators label.</li><li>Claude classifies the intent, sets a priority and extracts the creator\'s name, quoted prices, deadlines and questions.</li><li>A switch branches by category.</li><li>For substantive replies, Claude writes a draft answer. Declines and spam skip this step.</li><li>The result is logged to a Google Sheet.</li><li>The draft is saved to Gmail Drafts.</li></ol>'),
-   ('Decisions I made', '<ul><li><b>A draft, not an auto-send.</b> Automating the last step is easy, but a mistake in a conversation with a creator costs more than the minute saved.</li><li><b>Direct API calls instead of ready-made nodes.</b> Claude is called through an HTTP request, which gives full control over the prompt and parameters.</li><li><b>Errors are handled, not hoped away.</b> If the model returns something other than JSON, the flow logs the problem and keeps running. The switch has a fallback for an unexpected category.</li><li><b>No invented terms.</b> The model is forbidden to make up budgets, deadlines or conditions that are not in the email. What is missing gets marked as needing clarification.</li></ul>')]),
+   ('Why it exists', '<p>Dozens of replies land after outreach. Some creators are interested, some negotiate the price, some decline, some write off-topic. Sorting them by hand is half an hour a day of reading and copying into a spreadsheet. The hot replies get lost among the rest.</p>'),
+   ('The flow, step by step', '<ol><li>Gmail picks up a new email with the creators label.</li><li>Claude reads the intent, sets a priority, and pulls out the creator\'s name, quoted prices, deadlines and questions.</li><li>A switch sends each reply down its category.</li><li>For replies that need an answer, Claude writes a draft. Declines and spam skip this step.</li><li>The result is logged to a Google Sheet.</li><li>The draft is saved to Gmail Drafts.</li></ol>'),
+   ('Decisions I made', '<ul><li><b>A draft, not an auto-send.</b> The last step is easy to automate. A mistake in a conversation with a creator costs more than the minute saved.</li><li><b>Direct API calls, not ready-made nodes.</b> Claude is called through an HTTP request, so I control the prompt and the parameters.</li><li><b>Errors get handled.</b> If the model returns something other than JSON, the flow logs the problem and keeps running. The switch has a fallback for a category it does not expect.</li><li><b>No invented terms.</b> The model may not make up budgets, deadlines or conditions that are not in the email. What is missing is marked as needing a check.</li></ul>')]),
  dict(slug='search-to-shortlist', name='Casting Call', lead='Casting', mark='Call', plain='Criteria in. Shortlist out.',
   status='In progress', wip=True,
   title='Casting Call: campaign criteria into a ranked creator list, by Yurii Hunko',
-  line='Campaign criteria toward a ranked list of creators worth writing to. Still being built.',
-  desc='Casting Call is a creator search tool in progress: campaign criteria in, a ranked shortlist of creators out.',
-  lede='Building a shortlist by hand means hours of scrolling. This takes the criteria for a campaign and is being built to return a ranked list of creators worth writing to. It is not finished. The preview shows the intended result.',
+  line='You set the criteria. I\'m building this to return a ranked shortlist. Still in progress.',
+  desc='Casting Call is still being built. You set the campaign criteria. The intended result is a ranked shortlist of creators.',
+  lede='You know who you\'re looking for. The scrolling is the slow part. I\'m building this to turn your criteria into a ranked shortlist.',
   inp='Campaign criteria', out='A ranked shortlist, best fit first',
   facts=[('Takes','Platform, niche, audience size, engagement rate, location'),
          ('Returns','A ranked list, best fit first'),
@@ -288,8 +288,8 @@ TOOLS = [
     </div>''',
   actions='',
   story=[
-   ('Why it exists', '<p>Building a shortlist by hand means hours of scrolling through profiles, checking audience size and engagement one creator at a time. The criteria are known before the search starts, so the search itself can be done by a tool.</p>'),
-   ('Where it stands', '<p>This one is not finished. The preview above shows the result I am building toward: you set the platform, niche, audience size, engagement rate and location, and get back a ranked list with the best fit first.</p>')]),
+   ('Why it exists', '<p>By hand, I spend hours scrolling profiles and checking audience size and engagement one at a time. The criteria are known before the search starts, so a tool can do the search.</p>'),
+   ('Where it stands', '<p>This one is not finished. The preview above shows the result I am building toward: you set the platform, niche, audience size, engagement rate and location, and get a ranked list with the best fit first.</p>')]),
 ]
 
 PREVIEWS = {
@@ -337,7 +337,7 @@ for i, t in enumerate(TOOLS):
 '''
 
 home = head('Messy in, finished out: influencer marketing tools by Yurii Hunko',
-            'I build tools for the routine parts of influencer marketing: first script drafts, campaign reports from screenshots, sorted creator replies, and creator search. A person makes the final call.',
+            'I build tools for the slow parts of influencer marketing: first script drafts, campaign reports from screenshots, sorted creator replies, and creator search. I still make the final call.',
             '/', 'home') + f'''
 <main id="main">
 

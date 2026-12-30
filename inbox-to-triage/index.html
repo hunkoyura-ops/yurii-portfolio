@@ -4,18 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Who's In: creator replies sorted, draft answers in Gmail, by Yurii Hunko</title>
-<meta name="description" content="Who's In sorts creator replies by intent, extracts prices and deadlines, and leaves a draft answer in Gmail. Nothing is sent without me.">
+<meta name="description" content="Who's In sorts creator replies, pulls out prices and deadlines, and leaves a draft in Gmail. I press send.">
 <link rel="canonical" href="https://hunkoyura.com/inbox-to-triage/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hunkoyura.com/inbox-to-triage/">
 <meta property="og:title" content="Who's In: creator replies sorted, draft answers in Gmail, by Yurii Hunko">
-<meta property="og:description" content="Who's In sorts creator replies by intent, extracts prices and deadlines, and leaves a draft answer in Gmail. Nothing is sent without me.">
+<meta property="og:description" content="Who's In sorts creator replies, pulls out prices and deadlines, and leaves a draft in Gmail. I press send.">
 <meta property="og:image" content="https://hunkoyura.com/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Who's In: creator replies sorted, draft answers in Gmail, by Yurii Hunko">
-<meta name="twitter:description" content="Who's In sorts creator replies by intent, extracts prices and deadlines, and leaves a draft answer in Gmail. Nothing is sent without me.">
+<meta name="twitter:description" content="Who's In sorts creator replies, pulls out prices and deadlines, and leaves a draft in Gmail. I press send.">
 <meta name="twitter:image" content="https://hunkoyura.com/og.jpg">
 <meta name="theme-color" content="#0B0B0C" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#F1F1EC" media="(prefers-color-scheme: light)">
@@ -81,7 +81,7 @@
     <p class="io"><span><b>In</b> A pile of creator replies</span><span class="io-arrow" aria-hidden="true"><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></span><span><b>Out</b> Sorted replies and draft answers</span></p>
 
     <div class="tool-body">
-      <p class="lede">After outreach the replies pile up and the good ones get lost. This sorts each one by what the creator wants, pulls out the specifics and leaves a draft answer in Gmail. Nothing is sent without me.</p>
+      <p class="lede">Outreach goes out, replies pile up, good ones get buried. This shows who's in, who's negotiating and who's out, and leaves a draft in Gmail. I press send.</p>
       <dl class="facts">
         <div><dt>Sorts into</dt><dd>Interested, negotiating, question, declined, spam</dd></div>
         <div><dt>Pulls out</dt><dd>Quoted prices, deadlines, open questions</dd></div>
@@ -115,15 +115,15 @@
   <div class="stories">
   <section class="story wrap">
     <div class="story-head"><span class="num">01</span><h2>Why it exists</h2></div>
-    <div class="prose"><p>After creator outreach, dozens of replies land in the inbox. Some creators are interested, some negotiate the price, some decline, some write off-topic. Sorting them by hand is half an hour a day of reading and copying into a spreadsheet, and the hot replies get lost among the rest.</p></div>
+    <div class="prose"><p>Dozens of replies land after outreach. Some creators are interested, some negotiate the price, some decline, some write off-topic. Sorting them by hand is half an hour a day of reading and copying into a spreadsheet. The hot replies get lost among the rest.</p></div>
   </section>
   <section class="story wrap">
     <div class="story-head"><span class="num">02</span><h2>The flow, step by step</h2></div>
-    <div class="prose"><ol><li>Gmail picks up a new email with the creators label.</li><li>Claude classifies the intent, sets a priority and extracts the creator's name, quoted prices, deadlines and questions.</li><li>A switch branches by category.</li><li>For substantive replies, Claude writes a draft answer. Declines and spam skip this step.</li><li>The result is logged to a Google Sheet.</li><li>The draft is saved to Gmail Drafts.</li></ol></div>
+    <div class="prose"><ol><li>Gmail picks up a new email with the creators label.</li><li>Claude reads the intent, sets a priority, and pulls out the creator's name, quoted prices, deadlines and questions.</li><li>A switch sends each reply down its category.</li><li>For replies that need an answer, Claude writes a draft. Declines and spam skip this step.</li><li>The result is logged to a Google Sheet.</li><li>The draft is saved to Gmail Drafts.</li></ol></div>
   </section>
   <section class="story wrap">
     <div class="story-head"><span class="num">03</span><h2>Decisions I made</h2></div>
-    <div class="prose"><ul><li><b>A draft, not an auto-send.</b> Automating the last step is easy, but a mistake in a conversation with a creator costs more than the minute saved.</li><li><b>Direct API calls instead of ready-made nodes.</b> Claude is called through an HTTP request, which gives full control over the prompt and parameters.</li><li><b>Errors are handled, not hoped away.</b> If the model returns something other than JSON, the flow logs the problem and keeps running. The switch has a fallback for an unexpected category.</li><li><b>No invented terms.</b> The model is forbidden to make up budgets, deadlines or conditions that are not in the email. What is missing gets marked as needing clarification.</li></ul></div>
+    <div class="prose"><ul><li><b>A draft, not an auto-send.</b> The last step is easy to automate. A mistake in a conversation with a creator costs more than the minute saved.</li><li><b>Direct API calls, not ready-made nodes.</b> Claude is called through an HTTP request, so I control the prompt and the parameters.</li><li><b>Errors get handled.</b> If the model returns something other than JSON, the flow logs the problem and keeps running. The switch has a fallback for a category it does not expect.</li><li><b>No invented terms.</b> The model may not make up budgets, deadlines or conditions that are not in the email. What is missing is marked as needing a check.</li></ul></div>
   </section>
   </div>
 
