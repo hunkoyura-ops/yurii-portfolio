@@ -1,5 +1,12 @@
-import os, sys
+import hashlib, os, sys
 OUT = sys.argv[1]
+
+def asset_url(name):
+    digest = hashlib.sha256(open(os.path.join(OUT, name), 'rb').read()).hexdigest()[:12]
+    return f'/{name}?v={digest}'
+
+CSS_URL = asset_url('styles.css')
+JS_URL = asset_url('site.js')
 
 ARROW = '<svg class="arrow" role="img" aria-label="to"><use href="#arrow"/></svg>'
 ARROW_H = '<svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>'
@@ -47,7 +54,7 @@ def head(title, desc, path, body_class):
 <script>try{{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}}catch(e){{}}</script>
 <link rel="preload" href="/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="{CSS_URL}">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8R37BRJNRV"></script>
 <script>
@@ -76,8 +83,8 @@ def head(title, desc, path, body_class):
 </header>
 '''
 
-FOOT = '''
-<script src="/site.js"></script>
+FOOT = f'''
+<script src="{JS_URL}"></script>
 </body>
 </html>
 '''
